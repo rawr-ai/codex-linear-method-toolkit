@@ -4,6 +4,8 @@ description: |
   This skill should be used when the user asks about "Linear method", "Linear issue", "milestone sizing", "triage", "Linear project", "acceptance criteria", "issue scope", or needs guidance on shaping high-quality Linear work (issues, milestones, projects) as clear, right-sized units of value and behavior. Covers planning, writing, and reviewing Linear items around scope, sizing, triage, acceptance criteria, and human-first clarity. Includes references and templates.
 ---
 
+> **For humans:** This skill teaches your agent how to decompose work into well-shaped issues and milestones. Read `references/issue-quality.md` for the deepest treatment of what makes a good issue. See the [glossary](../../docs/glossary.md) for unfamiliar terms.
+
 <skill-usage-tracking>
 
 # Linear Method (Skill Entry Point)
@@ -23,6 +25,7 @@ description: |
 
 ## Reference map
 - Issues: `references/issues.md`
+- Issue quality (deep treatment): `references/issue-quality.md`
 - Sizing and estimates: `references/sizing-and-estimation.md`
 - Triage and intake: `references/triage.md`
 - Milestones: `references/milestones.md`

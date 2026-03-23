@@ -4,6 +4,8 @@ description: |
   This skill should be used when the user asks about "dev-auto", "autonomous development", "orchestrator", "worktree lifecycle", "structured output", or when running dev-auto-* commands or any autonomous loop that relies on orchestrator-owned worktrees, explicit inputs, and structured JSON outputs. Auto-safe development contract for orchestrated dev/review/fix workflows.
 ---
 
+> **For humans:** The safety contract for autonomous execution — what operations are allowed, who owns the worktree lifecycle, how results are reported. The guardrails that prevent destructive autonomous behavior. Short file, worth reading in full.
+
 <skill-usage-tracking>
 
 # Autonomous Development Contract (Auto-Safe)

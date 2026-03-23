@@ -1,167 +1,80 @@
 # Codex Linear Method Toolkit
 
-A complete set of Claude Code skills and workflow commands for running **long, autonomous development loops** grounded in the **Linear Method**.
+Your agent drifts after 20 minutes because it doesn't know what "done" looks like.
 
----
+This toolkit fixes that. It gives Claude Code and Codex the decomposition methodology to execute autonomously for hours — grounded in the [Linear Method](https://linear.app/method).
 
-## Why This Exists
-
-Long autonomous runs don't fail because of bad prompts — they fail because of bad decomposition.
-
-When an AI agent has to navigate vague scope, implicit acceptance criteria, or issues that mix unrelated concerns, it drifts. It fills in blanks, makes silent assumptions, and produces work that technically "runs" but doesn't match what was intended.
-
-The Linear Method fixes this at the structure level:
-
-- **Issues are units of value AND units of behavior** — each one delivers something concrete and keeps the system stable.
-- **Milestones are completion-oriented slices** — 6–10 right-sized issues per milestone, each with clear acceptance criteria and explicit sequencing.
-- **Prework eliminates black ice** — hidden branching paths and under-specified invariants are resolved before implementation begins.
-
-The result: an agent can run a full milestone end-to-end with minimal steering, because the work is genuinely well-defined before execution starts.
-
----
+The core insight: long autonomous runs don't fail because of bad prompts. They fail because of bad decomposition. An agent with a well-defined issue (clear outcome, explicit scope boundaries, verifiable acceptance criteria) will execute reliably. An agent with a vague goal will hallucinate scope, drift, or stall.
 
 ## The Pipeline
 
-```
-Spec / Architecture
-       │
-       ▼
-  /dev-spec-to-milestone
-  (turns a target SPEC into a milestone doc with body of work + sequencing)
-       │
-       ▼
-  /dev-harden-milestone
-  (adds verifiable acceptance criteria, scope boundaries, verification methods,
-   implementation guidance, and prework prompts per issue)
-       │
-       ▼
-  /dev-milestone-to-issues
-  (fractal breakout: milestone → index + parent issue docs + leaf issue docs)
-       │
-       ▼
-  /dev-prework-sweep
-  (executes every embedded Prework Prompt, appends findings, commits, removes prompts)
-       │
-       ▼
-  Autonomous Execution
-  /dev-linear            ← single issue, worktree-safe
-  /dev-loop-parallel     ← full milestone, one worktree + Graphite stack
-  /dev-loop-review       ← review pass over entire milestone
-  /dev-loop-fix-review   ← fix-review pass over entire milestone
-  /dev-orchestrate-one-worker-milestone ← orchestrator wrapper for a worker agent
-```
+Every project follows this chain. Each step produces a concrete artifact that feeds the next.
 
----
+     You write          Agent + you refine           Agent executes
+    ┌─────────┐        ┌──────────────────┐        ┌────────────────┐
+    │  SPEC   │───────▶│    MILESTONE     │───────▶│  ISSUE DOCS    │───▶ Autonomous
+    │         │        │  (hardened)       │        │  (per-issue)   │     execution
+    └─────────┘        └──────────────────┘        └────────────────┘
 
-## File Structure (32 files)
+**1. Spec → Milestone** — You define the target architecture. The agent converts it into a milestone: a completion-oriented slice of 6-10 issues with sequencing and dependencies.
+  - [workflows/spec-to-milestone.md](workflows/spec-to-milestone.md)
 
-```
-skills/
-├── linear-method/
-│   ├── SKILL.md                              Entry point: when/how to use, reference map, core invariants
-│   ├── references/
-│   │   ├── milestones.md                     Milestone structure, sizing, naming
-│   │   ├── issues.md                         Issue anatomy, human-first clarity, scope discipline
-│   │   ├── sizing-and-estimation.md          Right-sizing issues and milestones, estimation conventions
-│   │   ├── projects.md                       Projects, PRDs, and milestone maps
-│   │   └── triage.md                         Triage/backlog/deferral intake and entry format
-│   └── assets/
-│       ├── milestone-template.md             Copy-paste milestone doc structure
-│       ├── issue-template.md                 Full local issue doc template with front matter
-│       ├── issue-description-checklist.md    Checklist: what to include/avoid in issue descriptions
-│       └── project-template.md              Project directional doc template
-│
-├── linear-issue-quality/
-│   └── SKILL.md                             Issue quality reference: principles, right-sizing, smells
-│
-├── git-worktrees/
-│   └── SKILL.md                             Safe worktree create/enter/fix/cleanup workflow
-│
-├── parallel-development-workflow/
-│   └── SKILL.md                             Parallel multi-agent worktree + Graphite stack workflow
-│
-├── autonomous-development/
-│   └── SKILL.md                             Safety contract for orchestrator-owned autonomous runs
-│
-└── architecture/
-    ├── SKILL.md                              Architecture methodology: spec, decision, migration
-    ├── references/
-    │   ├── spike-to-spec.md                  Spike → pure SPEC workflow with decision ordering
-    │   ├── decision-packets.md               Decision packet structure and failure modes
-    │   ├── migration-slices.md               Phased migration planning (prepare/cutover/cleanup)
-    │   └── cutover-validation.md             Validate cutover milestones against target SPEC
-    └── assets/
-        ├── decision-packet.md               Template for individual architecture decisions
-        └── migration-slice.md              Template for phased migration plans
+**2. Harden the Milestone** — The agent expands every issue with acceptance criteria, scope boundaries, verification steps, and prework prompts. This is the step that makes long runs possible — it eliminates the ambiguity agents trip on.
+  - [workflows/harden-milestone.md](workflows/harden-milestone.md)
 
-workflows/
-├── dev-spec-to-milestone.md                SPEC → milestone doc with body of work + sequencing
-├── dev-harden-milestone.md                 Harden milestone: add AC, scope, verification, guidance
-├── dev-milestone-to-issues.md             Fractal breakout: milestone → local issue doc tree
-├── dev-prework-sweep.md                   Execute all embedded prework prompts, two-commit discipline
-├── dev-linear.md                          Single-issue dev workflow (worktree-safe, disposable)
-├── dev-loop-parallel.md                   Full milestone loop: one worktree + Graphite stack
-├── dev-loop-review.md                     Milestone review loop: one review branch per task
-├── dev-loop-fix-review.md                 Milestone fix-review loop: one fix branch per task
-├── dev-review-linear.md                   Single-issue principal-level review
-└── dev-orchestrate-one-worker-milestone.md Orchestrator wrapper for a long-running worker agent
-```
+**3. Break into Issue Docs** — Fractal decomposition: the milestone becomes an index, parent issues become sub-indexes, leaf issues carry full implementation detail.
+  - [workflows/milestone-to-issues.md](workflows/milestone-to-issues.md)
 
----
+**4. Prework Sweep** — Resolve remaining open questions embedded in issue docs before any code runs.
+  - [workflows/prework-sweep.md](workflows/prework-sweep.md)
 
-## Setup
+**5. Execute** — The agent picks up issues one at a time in isolated git worktrees, each scoped by its issue doc.
+  - [workflows/execute-issue.md](workflows/execute-issue.md) — single issue
+  - [workflows/execute-milestone.md](workflows/execute-milestone.md) — full milestone loop
+  - [workflows/orchestrate-milestone.md](workflows/orchestrate-milestone.md) — orchestrator layer with context + taste
 
-These are [Claude Code](https://claude.ai/code) skills and workflow commands (slash commands).
+**6. Review & Fix** — Principal-level review of each issue, then a fix loop.
+  - [workflows/review-issue.md](workflows/review-issue.md), [workflows/review-milestone.md](workflows/review-milestone.md), [workflows/fix-review.md](workflows/fix-review.md)
 
-### As skills (agent plugin)
+## What's Inside
 
-Place the `skills/` directory contents under your plugin's `skills/` folder. Each skill's `SKILL.md` is loaded when the trigger description matches.
+**skills/** — The mental models. These teach your agent *how to think* about decomposition, issue quality, and safe parallel work.
 
-### As workflow commands
+| Skill | What it teaches |
+|-------|----------------|
+| [linear-method/](skills/linear-method/) | Issues as units of value + behavior. Milestones as completion-oriented phases. Sizing, triage, templates. |
+| [architecture/](skills/architecture/) | Target architecture definition via decision packets and migration slices. Turning exploration into specs. |
+| [git-worktrees/](skills/git-worktrees/) | Safe worktree isolation so each issue executes in its own checkout. Every workflow depends on this. |
+| [parallel-development/](skills/parallel-development/) | Multi-agent coordination: one worktree per agent, Graphite stacks for ordering, no global side effects. |
+| [autonomous-development/](skills/autonomous-development/) | The safety contract: worktree lifecycle rules, structured output, allowed operations. |
 
-Place the `workflows/` files under your plugin's `workflows/` folder. They become available as `/dev-spec-to-milestone`, `/dev-linear`, etc.
+**workflows/** — The mechanical procedures. Step-by-step agent instructions for each phase of the pipeline.
 
-### Required environment variable
+**docs/** — Human-readable guides for understanding and adopting the toolkit.
 
-Workflows use `$WORKTREES_ROOT` for git worktree paths. Set this before running:
+| Doc | What it covers |
+|-----|---------------|
+| [how-it-works.md](docs/how-it-works.md) | The full methodology — why decomposition matters, what makes a good issue, how milestones work |
+| [getting-started.md](docs/getting-started.md) | Concrete first steps for trying this with your own project |
+| [glossary.md](docs/glossary.md) | Terms used in the workflows (worktrees, Graphite, stacks, agent prefixes) |
 
-```bash
-export WORKTREES_ROOT="$HOME/dev/worktrees"  # or wherever you keep worktrees
-```
+## Quick Start
 
----
+**Understand the idea:** Read [docs/how-it-works.md](docs/how-it-works.md).
 
-## Core Concepts
+**Try it with your project:** Follow [docs/getting-started.md](docs/getting-started.md).
 
-### Issues as units of value AND behavior
+**Install the skills:** Drop the skills/ directories into your .claude/commands/ or Codex skills directory. Put workflows/ in your commands directory.
 
-A good issue is not a task list and not an epic. It delivers something concrete (value) and keeps the system stable while doing so (behavior). If it ships alone, the system must remain usable.
+**Use as system context:** Reference the SKILL.md files in your CLAUDE.md or include them via custom commands.
 
-### Milestone as completion-oriented slice
+## Customization
 
-Milestones are not time-boxes. They are coherent phases: 6–10 right-sized issues that, when complete, leave the system in a stable, forward-only state.
+These workflows assume specific tooling that you can swap:
 
-### Prework eliminates implementation-time guessing
-
-Every embedded "Prework Prompt" in an issue doc represents a question that needs answering before the implementer starts. The prework sweep resolves them all — with evidence, not assumptions — so the implementation loop has no black ice.
-
-### Worktrees + Graphite = isolation without friction
-
-Each issue runs in its own disposable git worktree with a Graphite-stacked branch. Agents don't touch each other's work. The orchestrator moves the primary checkout forward between slices so code-intel re-indexes the latest changes.
-
----
-
-## Key Invariants
-
-- **Agent prefix required**: every worktree/branch must start with `agent-<id>-`
-- **No global restacks**: always `gt sync --no-restack`; never bare `gt sync`
-- **Worktree patch-path guard**: use absolute paths for all Write/Edit operations
-- **Structured JSON output for autonomous commands**: final message is JSON only
-- **Semantic preservation during hardening**: never change what's being done, only clarify how
-
----
-
-## Related
-
-- [Linear Method](https://linear.app/method) — the external methodology this toolkit is based on
-- [Graphite](https://graphite.dev) — stacked PR tooling (`gt` CLI) used by the parallel workflows
+| Assumption | What to change |
+|------------|---------------|
+| [Graphite](https://graphite.dev) for stacked PRs | Replace gt commands with plain git equivalents |
+| [Linear](https://linear.app) for issue tracking | The patterns work with any tracker — adapt the references |
+| Git worktrees for isolation | Set $WORKTREES_ROOT to your preferred location |
+| Multi-agent setup | The agent-<id>-... branch naming simplifies if you're solo |

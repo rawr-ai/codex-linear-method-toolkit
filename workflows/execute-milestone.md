@@ -2,6 +2,12 @@
 description: Execute a milestone end-to-end via one worktree + Graphite stack
 argument-hint: "A=<agent> M=@M3"
 ---
+> **Execute Full Milestone** — Loops single-issue execution across an entire milestone: one worktree, one Graphite stack, one issue at a time.
+>
+> *Pipeline step 5 (full loop). Input: a milestone with issue docs. Output: a complete stack.*
+
+---
+
 # Parallel Milestone Workflow (Single Worktree + Graphite)
 
 You will execute a single milestone end to end, looping **one dev-linear workflow per milestone task/issue**.

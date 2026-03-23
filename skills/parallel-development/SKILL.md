@@ -4,6 +4,8 @@ description: |
   This skill should be used when the user asks about "parallel development", "multiple agents", "worktree + Graphite", "parallel issues", "agent isolation", or needs to coordinate multiple agents or issues in parallel using git worktrees + Graphite stacks (gt). Each agent isolates work in its own worktree + local stack and avoids global restacks. Canonical, reusable parallel development workflow.
 ---
 
+> **For humans:** Coordinates multiple agents or parallel issues. Each gets its own worktree and Graphite stack. Relevant for 2+ simultaneous agents. If running one agent at a time, the simpler `execute-issue` workflow suffices. See the [glossary](../../docs/glossary.md).
+
 <skill-usage-tracking>
 
 # Parallel Development Workflow (Worktrees + Graphite)

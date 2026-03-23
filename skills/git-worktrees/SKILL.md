@@ -4,6 +4,8 @@ description: |
   This skill should be used when the user asks about "git worktree", "parallel checkout", "worktree cleanup", "create worktree", "remove worktree", "worktree path", or when a workflow involves git worktrees, parallel development, multiple checkouts, or edits that must happen in the intended worktree path. Reusable workflow for safely creating, entering, and working within git worktrees (plus clean removal).
 ---
 
+> **For humans:** Every workflow isolates work in git worktrees — separate checkout directories sharing the same repo history. This is the mechanical reference your agent follows. Set `$WORKTREES_ROOT` to your preferred location. See the [glossary](../../docs/glossary.md) or [Git docs](https://git-scm.com/docs/git-worktree).
+
 <skill-usage-tracking>
 
 # Git Worktrees Workflow (Safe Ops)

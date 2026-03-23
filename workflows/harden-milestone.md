@@ -2,6 +2,12 @@
 description: Expand and harden a milestone doc with per-issue acceptance criteria, scope boundaries, verification, implementation guidance, and prework prompts
 argument-hint: "[optional] <milestone-id-or-milestone-doc-path>"
 ---
+> **Harden Milestone** — Expands every issue with verifiable acceptance criteria, scope boundaries, verification steps, and prework prompts. The highest-leverage step — tight hardening enables hours of autonomous execution.
+>
+> *Pipeline step 2. Input: a milestone doc. Output: the same doc, hardened.*
+
+---
+
 # Harden Milestone (Expand + De-Ambiguate)
 
 You are systematically **hardening** an existing milestone doc so that every issue inside it is well-defined enough for:

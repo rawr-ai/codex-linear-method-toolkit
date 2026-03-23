@@ -2,6 +2,12 @@
 description: Convert a milestone doc into local issue docs (milestone → issue files) using fractal “index + detail extraction”
 argument-hint: "[optional] <milestone-id-or-milestone-doc-path>"
 ---
+> **Milestone → Issue Docs** — Fractal decomposition: milestone becomes index, parent issues become sub-indexes, leaf issues carry full implementation detail.
+>
+> *Pipeline step 3. Input: a hardened milestone. Output: individual issue doc files.*
+
+---
+
 # Milestone → Local Issue Docs (Fractal Breakout)
 
 You are converting a **fully-fleshed milestone doc** (with detailed issue/sub-issue content) into a **fractal docs structure**:

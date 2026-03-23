@@ -2,6 +2,12 @@
 description: Development workflow kickoff (worktree-safe, disposable)
 argument-hint: "A=<agent> I=@PROJ-42 M=@M3"
 ---
+> **Execute Single Issue** — The atomic unit of autonomous execution. Creates isolated worktree, grounds in issue doc, implements, verifies, commits.
+>
+> *Pipeline step 5 (per-issue). Input: an issue doc. Output: committed code on a branch.*
+
+---
+
 # Development Workflow
 
 You are starting a development task. Follow this workflow precisely.

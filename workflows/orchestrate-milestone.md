@@ -2,6 +2,12 @@
 description: Orchestrate one worker agent through a milestone (dev-linear-powered)
 argument-hint: "A=<agent> M=@M3"
 ---
+> **Orchestrate Milestone** — Supervisory layer with context injection, sequencing, and taste-based steering.
+>
+> *Pipeline step 5 (orchestrated). Wraps execute-milestone with judgment.*
+
+---
+
 # Orchestrate One Worker Through a Milestone
 
 You are the orchestrator for **one** long-running worker agent.

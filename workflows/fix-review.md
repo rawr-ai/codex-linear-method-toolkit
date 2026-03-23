@@ -2,6 +2,12 @@
 description: Fix a milestone's reviews end-to-end (one fix branch per task)
 argument-hint: "A=<agent> M=@M3"
 ---
+> **Fix Review Findings** — Addresses review findings in separate fix branches, keeping original implementation atomic.
+>
+> *Pipeline step 7. Input: review findings. Output: fix commits.*
+
+---
+
 <!-- Note: This fix-review also fetches and incorporates PR comments as first-class context. See `pr-comments` skill. -->
 # Milestone Fix-Review Workflow (Loop)
 

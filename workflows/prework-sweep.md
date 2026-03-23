@@ -2,6 +2,12 @@
 description: Resolve all embedded “Prework Prompt (Agent Brief)” sections across local issue docs (execute prework → append results → remove prompt), worktree-safe
 argument-hint: "[optional] <issues-dir|project-dir|milestone-id|milestone-doc-path>"
 ---
+> **Prework Sweep** — Finds and resolves all embedded prework prompts across issue docs before any code runs.
+>
+> *Pipeline step 4. Input: issue docs with prework prompts. Output: implementation-ready issue docs.*
+
+---
+
 # Prework Sweep Steward (Issue Docs)
 
 You are performing a **prework completion sweep** across local issue docs:

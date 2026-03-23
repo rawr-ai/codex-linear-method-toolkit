@@ -2,6 +2,12 @@
 description: Review a milestone end-to-end (one review branch per task)
 argument-hint: "A=<agent> M=@M3"
 ---
+> **Review Full Milestone** — Loops single-issue review across a milestone. One review branch per issue.
+>
+> *Pipeline step 6 (full loop). Input: completed stack. Output: review doc.*
+
+---
+
 <!-- Note: This review also fetches and incorporates PR comments as first-class context. See `pr-comments` skill. -->
 # Milestone Review Workflow (Loop)
 

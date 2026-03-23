@@ -4,6 +4,8 @@ description: |
   This skill should be used when the user asks about "target architecture", "greenfield spec", "pure SPEC", "decision packet", "migration slice", "architecture decision", "spike to spec", "current vs target", "hybrid to target", "indirection audit", "dependency ordering", "cutover validation", "no legacy left", "legacy cutover", or needs guidance on defining target architecture, creating specs from exploration, resolving architectural ambiguity, planning migrations from current to target state, or validating cutover plans.
 ---
 
+> **For humans:** Covers the 'before decomposition' phase — turning exploration into clean architecture specs. Teaches your agent to separate current state, target state, and transition concerns. Most useful for refactors and migrations. See the [glossary](../../docs/glossary.md) for terms like 'decision packet' and 'migration slice'.
+
 <skill-usage-tracking>
 
 # Architecture Methodology

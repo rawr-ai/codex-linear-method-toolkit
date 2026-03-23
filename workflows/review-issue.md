@@ -2,6 +2,12 @@
 description: Principal-level milestone-aware task review (dev prefix)
 argument-hint: "A=<agent> I=<issue> M=<milestone> <task summary>"
 ---
+> **Review Single Issue** — Principal-level code review anchored to acceptance criteria and milestone context.
+>
+> *Pipeline step 6 (per-issue). Input: completed issue branch. Output: review findings.*
+
+---
+
 <!-- Note: This review also fetches and incorporates PR comments as first-class context. See `pr-comments` skill. -->
 You are acting as a principal-level engineer reviewing work completed by senior engineers.
 

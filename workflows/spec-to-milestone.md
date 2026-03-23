@@ -2,6 +2,12 @@
 description: Convert a target SPEC into a milestone doc (spec → milestone) with work hierarchy + sequencing
 argument-hint: "<spec-file-path> [optional objective]"
 ---
+> **Spec → Milestone** — Converts a target architecture SPEC into a milestone doc with work hierarchy, sequencing, and dependencies.
+>
+> *Pipeline step 1. Input: a SPEC file. Output: a milestone doc.*
+
+---
+
 # Spec → Milestone
 
 You are converting a target architecture/spec document into a **single milestone doc** that describes the path from **current state → target state** with **no hidden gaps**.
